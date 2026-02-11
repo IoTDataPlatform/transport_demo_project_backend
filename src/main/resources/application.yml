@@ -1,12 +1,12 @@
 server:
-  port: 8080
-
+  port: 8082
 
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/gtfs
-    username: postgres #gtfs
-    password: postgres #gtfs
+    username: app
+    password: app
+
   jpa:
     hibernate:
       ddl-auto: none
@@ -14,7 +14,11 @@ spring:
       hibernate.jdbc.time_zone: UTC
     open-in-view: false
 
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
 
-#app:
-#  python:
-#    base-url: http://localhost:8000
+vehpos:
+  recency-seconds: 600
+  keys:
+    trip-prefix: "vehpos:SL:"
