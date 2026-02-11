@@ -2,10 +2,14 @@ package iot.data.platform.routes;
 
 import iot.data.platform.stops.StopDto;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+
 
 @RestController
 @RequestMapping("/api/routes")
@@ -30,8 +34,11 @@ public class RoutesController {
         return new RouteGeometryDto(routeId, stops, shapes);
     }
 
-    @GetMapping("/{routeId}/trips")
-    public List<TripDto> trips(@PathVariable String routeId) {
-        return dao.findTripsByRoute(routeId);
+    @GetMapping("/{routeId}/trips/{date}")
+    public List<TripDto> trips(
+            @PathVariable String routeId,
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
+    ) {
+        return dao.findTripsByRoute(routeId, date);
     }
 }

@@ -1,6 +1,7 @@
 package iot.data.platform.routes;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 public record TripDto(
         String  tripId,
@@ -10,6 +11,10 @@ public record TripDto(
         String  shapeId,
         String  shortName,
         String  blockId,
-        LocalDateTime startTime,
-        LocalDateTime endTime
+
+        LocalDate startDate,
+        LocalTime startTime,
+
+        LocalDate endDate,
+        LocalTime endTime
 ) {}

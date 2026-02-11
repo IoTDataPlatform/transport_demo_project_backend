@@ -3,10 +3,9 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/gtfs
+    url: jdbc:postgresql://localhost:5432/gtfs_db
     username: app
     password: app
-
   jpa:
     hibernate:
       ddl-auto: none
