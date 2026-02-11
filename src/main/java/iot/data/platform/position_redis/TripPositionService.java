@@ -88,6 +88,6 @@ public class TripPositionService {
         }
     }
     private boolean isFresh(TripPositionDto d, long recencySeconds) {
-        return d.lastUpdated != null && Instant.now().minusSeconds(recencySeconds).isBefore(d.lastUpdated);
+        return d.lastUpdated == null || Instant.now().minusSeconds(recencySeconds).isBefore(d.lastUpdated);
     }
 }
